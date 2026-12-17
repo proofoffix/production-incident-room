@@ -11,7 +11,7 @@ public class RunCheckFirstRace {
         try (ConfigurableApplicationContext ctx = SpringApplication.run(PaymentApplication.class, args)) {
             CheckFirstGateway gateway = ctx.getBean(CheckFirstGateway.class);
             String key = "key-1042";
-            BigDecimal price = new BigDecimal("49.99");
+            BigDecimal price = new BigDecimal("4800");
 
             System.out.println("attempt 1: POST /charges (Idempotency-Key key-1042) ... no reply after 100 ms");
             CompletableFuture<Void> first = CompletableFuture.runAsync(() -> gateway.charge(key, 1042, price));

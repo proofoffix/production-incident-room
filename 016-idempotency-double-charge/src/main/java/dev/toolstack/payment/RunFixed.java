@@ -10,14 +10,14 @@ public class RunFixed {
         try (ConfigurableApplicationContext ctx = SpringApplication.run(PaymentApplication.class, args)) {
             PaymentGateway gateway = ctx.getBean(PaymentGateway.class);
             gateway.dropNextReply();
-            ctx.getBean(FixedCheckout.class).pay(1042, new BigDecimal("49.99"));
+            ctx.getBean(FixedCheckout.class).pay(1042, new BigDecimal("4800"));
 
             System.out.println();
             gateway.printCharges(1042);
             System.out.println();
             System.out.println("==================================================");
             System.out.println("  FIXED: ORDER #1042 CHARGED " + gateway.chargesFor(1042) + " TIME");
-            System.out.println("  customer paid $49.99, bank took $" + gateway.totalCharged(1042));
+            System.out.println(String.format("  customer paid Rs 4,800, bank took Rs %,.0f", gateway.totalCharged(1042)));
             System.out.println("==================================================");
         }
     }

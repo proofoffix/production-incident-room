@@ -10,7 +10,7 @@ public class RunBuggy {
         try (ConfigurableApplicationContext ctx = SpringApplication.run(PaymentApplication.class, args)) {
             PaymentGateway gateway = ctx.getBean(PaymentGateway.class);
             gateway.dropNextReply();                              // the network blip
-            ctx.getBean(BuggyCheckout.class).pay(1042, new BigDecimal("49.99"));
+            ctx.getBean(BuggyCheckout.class).pay(1042, new BigDecimal("4800"));
 
             int charges = gateway.chargesFor(1042);
             System.out.println();
@@ -18,7 +18,7 @@ public class RunBuggy {
             System.out.println();
             System.out.println("==================================================");
             System.out.println("  BUG: ORDER #1042 CHARGED " + charges + " TIMES");
-            System.out.println("  customer paid $49.99, bank took $" + gateway.totalCharged(1042));
+            System.out.println(String.format("  customer paid Rs 4,800, bank took Rs %,.0f", gateway.totalCharged(1042)));
             System.out.println("==================================================");
         }
     }

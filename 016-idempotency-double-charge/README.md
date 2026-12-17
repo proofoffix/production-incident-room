@@ -8,7 +8,7 @@ Interview question: *"What is idempotency, and why does a retried payment charge
 - `BuggyCheckout`: retries on timeout. Each retry is a new charge, so the customer pays twice.
 - `FixedCheckout`: creates one idempotency key per checkout, before the retry loop, and sends it on every attempt.
   The gateway stores the key in a `UNIQUE` column, so the second attempt finds the first charge and charges nothing.
-- `DoubleChargeTest`: buggy = 2 charges ($99.98), fixed = 1 charge ($49.99).
+- `DoubleChargeTest`: buggy = 2 charges (Rs 9,600), fixed = 1 charge (Rs 4,800).
 - `CheckFirstGateway` + `CheckFirstRaceTest`: the tempting half-fix, "SELECT for the key, INSERT if missing".
   When the retry arrives while the first request is still running, both SELECTs see nothing and both INSERT: 2 charges.
   The `UNIQUE` constraint is what makes it safe, because the database lets only one row with that key in.

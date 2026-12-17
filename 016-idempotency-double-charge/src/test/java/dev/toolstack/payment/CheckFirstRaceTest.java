@@ -18,7 +18,7 @@ class CheckFirstRaceTest {
     @Autowired PaymentGateway unique;
     @Autowired JdbcTemplate jdbc;
 
-    final BigDecimal price = new BigDecimal("49.99");
+    final BigDecimal price = new BigDecimal("4800");
 
     @BeforeEach
     void clean() {

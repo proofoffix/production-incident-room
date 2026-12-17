@@ -17,7 +17,7 @@ class DoubleChargeTest {
     @Autowired PaymentGateway gateway;
     @Autowired JdbcTemplate jdbc;
 
-    final BigDecimal price = new BigDecimal("49.99");
+    final BigDecimal price = new BigDecimal("4800");
 
     @BeforeEach
     void setUp() {
@@ -30,7 +30,7 @@ class DoubleChargeTest {
         buggy.pay(1042, price);
 
         assertThat(gateway.chargesFor(1042)).as("the bug: one purchase, two charges").isEqualTo(2);
-        assertThat(gateway.totalCharged(1042)).isEqualByComparingTo("99.98");
+        assertThat(gateway.totalCharged(1042)).isEqualByComparingTo("9600");
     }
 
     @Test
@@ -38,6 +38,6 @@ class DoubleChargeTest {
         fixed.pay(1042, price);
 
         assertThat(gateway.chargesFor(1042)).as("the fix: the retry is recognised").isEqualTo(1);
-        assertThat(gateway.totalCharged(1042)).isEqualByComparingTo("49.99");
+        assertThat(gateway.totalCharged(1042)).isEqualByComparingTo("4800");
     }
 }
