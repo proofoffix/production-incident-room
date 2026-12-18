@@ -1,5 +1,7 @@
 # Incident 016 repro: the payment retry that charged twice
 
+Watch LF02: [Idempotency Explained: Why a Payment Retry Charged ₹9,600](https://youtu.be/VPKpueZGn70)
+
 A minimal Spring Boot app (in-memory H2 database, nothing to install except Java 21).
 Interview question: *"What is idempotency, and why does a retried payment charge the customer twice?"*
 
