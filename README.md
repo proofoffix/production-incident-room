@@ -28,6 +28,7 @@ Or clone it and run locally with Java 21+ (and Docker for the SQL repro).
 | 014 | [@Cacheable showed Bob Alice's cart](014-cacheable-key-collision) | `cd 014-cacheable-key-collision && ./mvnw test` | No-arg `@Cacheable`: Bob gets Alice's cart; keyed by user, his own |
 | 016 | [The payment retry that charged twice](016-idempotency-double-charge) | `cd 016-idempotency-double-charge && ./mvnw test` | Retry on timeout: 2 charges; "check the key first": still 2 when retries overlap; idempotency key + `UNIQUE`: 1 |
 | 021 | [One API call, 501 SQL queries (N+1)](021-n-plus-one) | `cd 021-n-plus-one && ./mvnw test` | Lazy `@OneToMany`: 1 + 500 = 501 queries; `@EntityGraph`: 1 |
+| 022 | [App up, DB up, still timeout (pool exhausted)](022-pool-exhaustion) | `cd 022-pool-exhaustion && ./mvnw test` | Slow API call inside `@Transactional`: 100 checkouts, 80 OK, 20 time out after 30 s; call moved out: 100 OK |
 | LF01 | [Facebook turned itself off to fix itself (2010)](lf01-facebook-feedback-loop) | `java lf01-facebook-feedback-loop/FeedbackLoopDemo.java` | Self-repair loop: 10x DB capacity, never recovers; with 3 patterns, 0 failed requests |
 
 Each folder has a README with the story, how to run it, and a **3-question quiz** to check you've got it.
