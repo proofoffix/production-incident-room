@@ -9,13 +9,18 @@ Interview question: *"How do you stop a flash sale from overselling?"*
 - `FixedFlashSale`: `UPDATE products SET stock = stock - 1 WHERE id = ? AND stock > 0`.
   The database does the check and the decrement in one atomic statement. Rows updated = 0 means sold out.
   **Exactly 100 orders, 30 buyers get "sold out", stock 0.**
+- `FlashSaleService` + `ProductRepository.decrementStockIfAvailable(id)`: the same fix with production-style names, which is
+  what a `BuyController` would call. `decrementStockIfAvailable` runs the conditional UPDATE and returns rows updated: 1 = yours, 0 = sold out.
 - `FlashSaleRunner`: the deterministic concurrent harness. It starts 130 threads behind one `CountDownLatch`, so they all press "Buy" at the same instant.
-- `OversellTest`: buggy = 130 orders and stock -30; fixed = 100 orders, 30 rejected, stock 0.
+- `OversellTest` (4 tests): buggy = 130 orders and stock -30; fixed = 100 orders, 30 rejected, stock 0; `FlashSaleService` = the same;
+  guardrail = the buggy code with `CHECK (stock >= 0)` added: the database refuses the 30 extra decrements, so it fails loudly instead of going negative.
 
 Run the tests:
 
     ./mvnw test        (macOS / Linux)
     mvnw.cmd test      (Windows)
+
+Expected: `Tests run: 4, Failures: 0, Errors: 0`, and the guardrail test prints `GUARDRAIL: 100 ORDERS, 30 LOUD FAILURES, STOCK: 0`.
 
 ## Actual output (Java 21, Spring Boot 3.5.8, 2026-12-18; same result in 3 of 3 runs)
 
@@ -24,6 +29,8 @@ Run the tests:
 
     FIXED: 100 ORDERS CONFIRMED, 30 GOT 'SOLD OUT'
     STOCK: 0
+
+    GUARDRAIL: 100 ORDERS, 30 LOUD FAILURES, STOCK: 0      (buggy code + CHECK (stock >= 0), 2026-12-19)
 
 ### Why the result is the same every run
 In this repro, all 130 attempts read the stock and pass the Java `stock > 0` check before any of them writes, because the
