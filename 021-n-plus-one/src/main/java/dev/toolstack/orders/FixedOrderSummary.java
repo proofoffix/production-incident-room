@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** The fix: same code, but the repository fetches the items with the orders. */
+/** The fix: 1 query for the orders, then 1 query for ALL their items. */
 @Service
 public class FixedOrderSummary {
     private final OrderRepository orders;
@@ -15,7 +15,9 @@ public class FixedOrderSummary {
 
     @Transactional(readOnly = true)
     public List<String> listOrders() {
-        return orders.findAllWithItems().stream()                              // 1 query, items included
+        List<PurchaseOrder> page = orders.findAll();                           // query 1: the orders
+        orders.loadItems(page);                                                // query 2: items for all of them
+        return page.stream()
             .map(o -> o.getCustomer() + ": " + o.getItems().size() + " items")
             .toList();
     }

@@ -4,7 +4,7 @@ import java.util.List;
 import org.springframework.boot.SpringApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 
-/** Shot 5: same API call with @EntityGraph. */
+/** Shot 5: same API call, 1 query for the orders + 1 for all their items. */
 public class RunFixed {
     public static void main(String[] args) {
         try (ConfigurableApplicationContext ctx = SpringApplication.run(OrdersApplication.class, "--spring.jpa.show-sql=true")) {
@@ -13,8 +13,8 @@ public class RunFixed {
 
             System.out.println();
             System.out.println("==================================================");
-            System.out.println("  FIXED: 1 API CALL -> " + r.queries() + " SQL QUERY");
-            System.out.println("  (" + r.value().size() + " orders, items fetched with a JOIN)");
+            System.out.println("  FIXED: 1 API CALL -> " + r.queries() + " SQL QUERIES");
+            System.out.println("  (" + r.value().size() + " orders: 1 query + 1 for all their items)");
             System.out.println("==================================================");
         }
     }

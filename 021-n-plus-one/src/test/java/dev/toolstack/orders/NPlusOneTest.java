@@ -21,10 +21,10 @@ class NPlusOneTest {
     }
 
     @Test
-    void entityGraphLoadsEverythingInOneQuery() {
+    void ordersThenAllItemsCostTwoQueries() {
         SqlCounter.Result<?> r = sql.count(fixed::listOrders);
 
-        assertThat(r.queries()).as("the fix").isEqualTo(1);
+        assertThat(r.queries()).as("the fix: 1 + 1").isEqualTo(2);
         assertThat(fixed.listOrders()).hasSize(500).contains("customer-1: 2 items");
     }
 }
